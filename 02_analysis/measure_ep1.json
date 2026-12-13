@@ -1,0 +1,161 @@
+{
+ "file": "videos/ep1-gravity/renders/ep1-gravity-1080.mp4",
+ "probe": {
+  "duration_s": 49.314,
+  "width": 1080,
+  "height": 1920,
+  "fps": 18.0,
+  "video_bitrate_mbps": 4.69,
+  "pix_fmt": "yuv420p",
+  "audio": {
+   "codec": "aac",
+   "sample_rate": "48000",
+   "channels": 2,
+   "bitrate_kbps": 192
+  }
+ },
+ "cuts": [
+  4.278,
+  8.722,
+  11.778,
+  13.944,
+  15.444,
+  19.222,
+  23.889,
+  29.5,
+  34.389,
+  36.389,
+  43.944
+ ],
+ "shot_count": 12,
+ "shot_len_median": 4.444,
+ "shot_len_min": 1.5,
+ "shot_len_max": 7.555,
+ "shots": [
+  {
+   "shot": 1,
+   "start": 0.0,
+   "end": 4.278,
+   "len_s": 4.278,
+   "yavg": 146.07,
+   "satavg": 17.5,
+   "hueavg": 149.64,
+   "motion_ydif": 14.31
+  },
+  {
+   "shot": 2,
+   "start": 4.278,
+   "end": 8.722,
+   "len_s": 4.444,
+   "yavg": 153.22,
+   "satavg": 15.57,
+   "hueavg": 202.3,
+   "motion_ydif": 20.79
+  },
+  {
+   "shot": 3,
+   "start": 8.722,
+   "end": 11.778,
+   "len_s": 3.056,
+   "yavg": 159.3,
+   "satavg": 34.76,
+   "hueavg": 128.35,
+   "motion_ydif": 18.56
+  },
+  {
+   "shot": 4,
+   "start": 11.778,
+   "end": 13.944,
+   "len_s": 2.166,
+   "yavg": 174.73,
+   "satavg": 20.21,
+   "hueavg": 127.71,
+   "motion_ydif": 30.11
+  },
+  {
+   "shot": 5,
+   "start": 13.944,
+   "end": 15.444,
+   "len_s": 1.5,
+   "yavg": 142.55,
+   "satavg": 18.02,
+   "hueavg": 192.49,
+   "motion_ydif": 33.74
+  },
+  {
+   "shot": 6,
+   "start": 15.444,
+   "end": 19.222,
+   "len_s": 3.778,
+   "yavg": 139.61,
+   "satavg": 30.83,
+   "hueavg": 171.93,
+   "motion_ydif": 21.89
+  },
+  {
+   "shot": 7,
+   "start": 19.222,
+   "end": 23.889,
+   "len_s": 4.667,
+   "yavg": 138.47,
+   "satavg": 33.59,
+   "hueavg": 173.96,
+   "motion_ydif": 17.52
+  },
+  {
+   "shot": 8,
+   "start": 23.889,
+   "end": 29.5,
+   "len_s": 5.611,
+   "yavg": 119.01,
+   "satavg": 28.06,
+   "hueavg": 230.88,
+   "motion_ydif": 19.79
+  },
+  {
+   "shot": 9,
+   "start": 29.5,
+   "end": 34.389,
+   "len_s": 4.889,
+   "yavg": 110.24,
+   "satavg": 17.45,
+   "hueavg": 235.74,
+   "motion_ydif": 24.59
+  },
+  {
+   "shot": 10,
+   "start": 34.389,
+   "end": 36.389,
+   "len_s": 2.0,
+   "yavg": 79.51,
+   "satavg": 8.87,
+   "hueavg": 228.02,
+   "motion_ydif": 27.6
+  },
+  {
+   "shot": 11,
+   "start": 36.389,
+   "end": 43.944,
+   "len_s": 7.555,
+   "yavg": 132.31,
+   "satavg": 11.19,
+   "hueavg": 144.02,
+   "motion_ydif": 15.58
+  },
+  {
+   "shot": 12,
+   "start": 43.944,
+   "end": 49.314,
+   "len_s": 5.37,
+   "yavg": 117.88,
+   "satavg": 15.87,
+   "hueavg": 232.43,
+   "motion_ydif": 19.61
+  }
+ ],
+ "loudness": {
+  "integrated_lufs": -14.0,
+  "lra_lu": 4.3,
+  "true_peak_db": -0.6
+ }
+}
