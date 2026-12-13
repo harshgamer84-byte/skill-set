@@ -2,10 +2,19 @@
 
 A complete, sorted, data-driven production studio built from analyzing **96 viral Roblox / "In This Town" / "In This World" animated videos** (**370,065,739 combined views** across 36 user-provided Shorts, Top 30 Niche Shorts, and Top 30 Niche Longform videos).
 
-## Repository & Drive Structure
+## Repository Structure
+
+Repository: `https://github.com/harshgamer84-byte/skill-set`
+
+This repository is the working copy of the skill set. The original `roblox-story-animation-kit` repository is unchanged.
+
 ```
-roblox-story-animation-kit/
+skill-set/
 ├── README.md
+├── tools/                                     # Measuring and re-render scripts
+│   ├── measure_video.py                       # Cuts, per-shot luma, motion, LUFS, true peak
+│   ├── hsv_stats.py                           # Mean HSV saturation and luma on the 0-1 scale
+│   └── rerender_diner.sh                      # Re-render one section and re-join it
 ├── 01_analysis/
 │   ├── Roblox_AI_Story_Master_Analysis.xlsx   # 10-tab formatted Excel workbook (live formulas, 96 videos, 43 heatmaps, 243 chapters)
 │   ├── ANALYSIS_REPORT.md                     # Executive findings, exact parameters & local CV scan guide
@@ -16,6 +25,12 @@ roblox-story-animation-kit/
 │       ├── discover_96.py                     # Reproducible 96-video discovery script
 │       ├── analyze_videos.py                  # Full CV/audio/subtitle frame scanner (run locally with --cookies-from-browser chrome)
 │       └── build_excel.py                     # 10-tab Excel workbook generator
+├── 02_analysis/                               # Our own measured numbers and the style bible
+│   ├── Roblox_Shorts_Parameter_Master.xlsx    # 9 sheets: catalog, benchmarks, our shots, style bible, backlog
+│   ├── STYLE_BIBLE.md                         # Exact values to copy into a new episode
+│   ├── README.md                              # How to rebuild and re-measure
+│   ├── build_master_workbook.py               # Rebuilds the spreadsheet
+│   └── measure_ep1.json, measure_ep2.json     # Raw measured output
 ├── 02_asset_library/
 │   ├── README.md                              # Full asset usage guide
 │   ├── manifest.json                          # Complete indexed asset manifest
@@ -54,3 +69,34 @@ roblox-story-animation-kit/
 - **Audio Precision:** `voice.py --tighten` (`vo_tighten` trims pauses `>140ms`), 10th profile `narrator_viral_lively` (210–255 WPM, F0 ~190 Hz), and hard `0 dB` `dead_silence` twist cutouts in `mix.py`.
 - **11-Tab Excel Workbook:** Expanded to **100 videos (389.5M views)** + Tab `11_MIT_Frame_Benchmarks`, plus radial optical-flow zoom divergence in `analyze_videos.py`.
 
+## v4 Measured Pass (December 12, 2026)
+
+New folder `02_analysis/` holds the numbers we measure ourselves, not just the published ones.
+
+| File | What it does |
+|---|---|
+| `02_analysis/Roblox_Shorts_Parameter_Master.xlsx` | 9 sheets: read-me, 96-video catalog, benchmark summary, our per-shot rows, before/after totals, style bible, gap analysis, asset list, backlog. Regenerate with `~/.venvs/ana/bin/python 02_analysis/build_master_workbook.py`. |
+| `02_analysis/STYLE_BIBLE.md` | Exact values to copy: FOV, camera height, grade recipe, palette hex, shot length, loudness, silence drop. |
+| `02_analysis/measure_ep1.json`, `measure_ep2.json` | Raw cuts, per-shot luma, motion, LUFS, true peak. |
+| `tools/measure_video.py` | Measures any MP4: cuts, shot stats, loudness. |
+| `tools/hsv_stats.py` | Mean HSV saturation and luma on the 0-1 scale the style targets use. |
+| `tools/rerender_diner.sh` | Re-renders one section of an episode and upscales it back into the master. |
+
+### What the measurement found in Ep. 1 and Ep. 2
+
+| Parameter | Target | Ep. 1 v1 | Ep. 1 v2 | Ep. 2 v1 | Ep. 2 v2 |
+|---|---|---|---|---|---|
+| Mean HSV saturation | 0.45-0.75 | 0.313 | **0.491** | 0.252 | **0.451** |
+| Mean luma | 0.27-0.55 | 0.524 | **0.463** | 0.606 | **0.530** |
+| Bitrate | 6-9 Mbps | 4.69 | **6.48** | 3.83 | **5.29** |
+| Median shot length | 1.4-2.6 s | 4.44 s | 4.44 s | 2.72 s | 2.72 s |
+
+Fixes shipped in v2:
+
+1. **Diner two-shot in Ep. 1 (23.4-36.4 s).** Stacked blocking: mayor high in frame, hero low behind the table, fov 58, camera pulled back to z 49.1. Both faces now read. No crop.
+2. **Diner lighting.** Warm ceiling key + fill. Faces were in shadow.
+3. **Front header wall.** Stops the sky sun leaking into the up-tilted ceiling shot.
+4. **Grade pass.** `eq` saturation and contrast so the video stops looking pale; measured back into the 0.45-0.75 target.
+5. **Bitrate.** crf 18, maxrate 11M, so YouTube keeps a cleaner stream.
+
+Still open (see sheet `8 - Backlog`): Ep. 1 median shot is 4.44 s against a 1.4-2.6 s target, and Ep. 2 true peak is +0.1 dBTP against a -1.0 limit.
